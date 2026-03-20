@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacto — Lenguaje Responsable</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #222;
+      --accent: #c9a84c; --accent-light: #e8c96e;
+      --text: #f0ede6; --muted: #666; --muted2: #999;
+      --border: rgba(201,168,76,0.3); --green: #4caf7d;
+      --red: #c94c4c; --red-dim: rgba(201,76,76,0.18);
+    }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    .topnav {
+      width: 100%; background: var(--surface); border-bottom: 1px solid var(--border);
+      position: relative; z-index: 10; display: flex; justify-content: center; flex-wrap: wrap;
+    }
+    .topnav a {
+      font-family: 'Lora', serif; font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none;
+      padding: 13px 16px; border-right: 1px solid var(--border);
+      transition: color 0.2s, background 0.2s; white-space: nowrap;
+    }
+    .topnav a:first-child { border-left: 1px solid var(--border); }
+    .topnav a:hover { color: var(--accent); background: rgba(201,168,76,0.06); }
+    .topnav a.active { color: var(--accent-light); }
+
+    .hero {
+      width: 100%; padding: 52px 20px 16px; text-align: center;
+      position: relative; z-index: 1;
+    }
+    .topic-badge {
+      display: inline-block; font-size: 0.68rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--accent);
+      border: 1px solid var(--border); padding: 5px 18px; margin-bottom: 18px;
+      animation: fadeDown 0.6s ease both;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      font-size: clamp(2.4rem,7vw,4.4rem); line-height: 1.06;
+      color: var(--accent-light); text-shadow: 0 0 70px rgba(201,168,76,0.22);
+      animation: fadeDown 0.8s 0.1s ease both;
+    }
+    .divider {
+      width: 70px; height: 2px; margin: 20px auto 0;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      animation: fadeDown 0.8s 0.2s ease both;
+    }
+
+    .wrap {
+      width: 100%; max-width: 860px; padding: 40px 28px 40px;
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 36px; align-items: start;
+      animation: fadeUp 0.9s 0.3s ease both;
+    }
+    @media (max-width: 640px) { .wrap { grid-template-columns: 1fr; } }
+
+    .author-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 2px; padding: 32px 24px; text-align: center;
+    }
+    .photo-frame {
+      width: 130px; height: 130px; margin: 0 auto 22px; position: relative;
+    }
+    .photo-frame::before {
+      content: ''; position: absolute; inset: -8px;
+      border: 1px solid var(--border); pointer-events: none;
+    }
+    .corner-d {
+      position: absolute; width: 14px; height: 14px;
+      border-color: var(--accent); border-style: solid; z-index: 2;
+    }
+    .corner-d.tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
+    .corner-d.tr { top: -8px; right: -8px; border-width: 2px 2px 0 0; }
+    .corner-d.bl { bottom: -8px; left: -8px; border-width: 0 0 2px 2px; }
+    .corner-d.br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+    .photo-placeholder {
+      width: 130px; height: 130px; background: var(--surface2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border: 1px solid rgba(201,168,76,0.15); gap: 6px;
+    }
+    .photo-placeholder svg { opacity: 0.45; }
+    .photo-placeholder span {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); opacity: 0.7;
+    }
+    .author-name {
+      font-family: 'Playfair Display', serif; font-size: 1.25rem;
+      color: var(--accent-light); line-height: 1.2; margin-bottom: 6px;
+    }
+    .author-role {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 20px;
+    }
+    .author-divider {
+      width: 40px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      margin: 0 auto 20px;
+    }
+    .author-bio { font-size: 0.88rem; line-height: 1.75; opacity: 0.72; font-style: italic; text-align: left; }
+
+    .info-items { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .info-item { display: flex; align-items: flex-start; gap: 12px; }
+    .info-icon {
+      width: 32px; height: 32px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .info-icon svg { width: 15px; height: 15px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+    .info-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .info-val { font-size: 0.85rem; color: var(--text); }
+
+    .form-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 2px; padding: 32px 28px;
+    }
+    .section-label {
+      font-family: 'Lora', serif; font-size: 0.66rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 26px; height: 1px;
+      background: currentColor; opacity: 0.55;
+    }
+
+    .field { margin-bottom: 20px; }
+    .field label {
+      display: block; font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted2); margin-bottom: 8px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--surface2); border: 1px solid rgba(201,168,76,0.2);
+      color: var(--text); font-family: 'Lora', serif; font-size: 0.92rem;
+      padding: 12px 14px; border-radius: 2px; outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s; resize: vertical;
+    }
+    .field select { appearance: none; cursor: pointer; }
+    .field select option { background: #1a1a1a; }
+    .field input::placeholder, .field textarea::placeholder { color: #555; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 2px rgba(201,168,76,0.1);
+    }
+    .field input.error, .field textarea.error, .field select.error {
+      border-color: var(--red); box-shadow: 0 0 0 2px var(--red-dim);
+    }
+    .field textarea { min-height: 130px; }
+    .field-error { display: none; font-size: 0.72rem; color: #e8806e; margin-top: 5px; letter-spacing: 0.05em; }
+    .field-error.show { display: block; }
+    .char-count { text-align: right; font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
+    .char-count.warn { color: var(--red); }
+
+    .btn-send {
+      width: 100%; padding: 15px 20px;
+      background: transparent; border: 1px solid var(--accent);
+      color: var(--accent); font-family: 'Lora', serif; font-size: 0.82rem;
+      letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+      position: relative; overflow: hidden; transition: color 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-send::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--accent); transform: translateX(-101%);
+      transition: transform 0.3s; z-index: 0;
+    }
+    .btn-send span { position: relative; z-index: 1; }
+    .btn-send:hover { color: #0f0f0f; }
+    .btn-send:hover::before { transform: translateX(0); }
+    .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-send:disabled::before { display: none; }
+
+    .spinner {
+      display: none; width: 16px; height: 16px;
+      border: 2px solid rgba(201,168,76,0.3); border-top-color: var(--accent);
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+      position: relative; z-index: 1;
+    }
+    .btn-send.loading .spinner { display: block; }
+    .btn-send.loading .btn-text { display: none; }
+
+    .banner { display: none; margin-top: 20px; border-radius: 2px; padding: 18px 20px; }
+    .banner.show { display: block; animation: fadeUp 0.4s ease both; }
+    .banner-success {
+      background: rgba(76,175,125,0.08); border: 1px solid rgba(76,175,125,0.3);
+      border-left: 3px solid var(--green);
+    }
+    .banner-error {
+      background: var(--red-dim); border: 1px solid rgba(201,76,76,0.3);
+      border-left: 3px solid var(--red);
+    }
+    .banner p { font-size: 0.9rem; line-height: 1.65; }
+    .banner-success p { color: #7dd4a8; }
+    .banner-error p { color: #e89090; }
+
+    .spacer { flex: 1; min-height: 20px; }
+    .marquee-wrapper {
+      width: 100%; padding: 16px 0;
+      border-top: 1px solid var(--border); overflow: hidden;
+      background: var(--surface); z-index: 1; position: relative;
+    }
+    .marquee-wrapper::before, .marquee-wrapper::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 70px; z-index: 2; pointer-events: none;
+    }
+    .marquee-wrapper::before { left: 0; background: linear-gradient(to right, var(--surface), transparent); }
+    .marquee-wrapper::after  { right: 0; background: linear-gradient(to left, var(--surface), transparent); }
+    marquee { font-family: 'Lora', serif; font-size: 0.78rem; letter-spacing: 0.3em; color: var(--accent); text-transform: uppercase; }
+
+    .page-nav {
+      position: relative; z-index: 1; width: 100%;
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+    }
+    .page-nav a {
+      font-family: 'Lora', serif; font-size: 0.72rem; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--accent); text-decoration: none;
+      border: 1px solid var(--border); padding: 9px 20px;
+      position: relative; overflow: hidden; transition: color 0.3s;
+    }
+    .page-nav a::before {
+      content: ''; position: absolute; inset: 0; background: var(--accent);
+      transform: translateX(-101%); transition: transform 0.3s; z-index: -1;
+    }
+    .page-nav a:hover { color: #0f0f0f; }
+    .page-nav a:hover::before { transform: translateX(0); }
+
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(16px)}  to{opacity:1;transform:translateY(0)} }
+    @keyframes spin     { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html">Inicio</a>
+    <a href="respeto.html">Respeto</a>
+    <a href="empatia.html">Empatía</a>
+    <a href="inclusion.html">Inclusión</a>
+    <a href="comunicacion.html">Comunicación</a>
+    <a href="no-discriminacion.html">No discriminación</a>
+    <a href="dialogo.html">Diálogo</a>
+    <a href="lenguaje-positivo.html">Lenguaje Positivo</a>
+    <a href="contacto.html" class="active">Contacto</a>
+  </nav>
+
+  <div class="hero">
+    <div class="topic-badge">Comunícate con nosotros</div>
+    <h1>Contacto</h1>
+    <div class="divider"></div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- Columna izquierda -->
+    <div class="author-card">
+      <div class="photo-frame">
+        <div class="corner-d tl"></div><div class="corner-d tr"></div>
+        <div class="corner-d bl"></div><div class="corner-d br"></div>
+        <div class="photo-placeholder">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.4">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>Foto</span>
+        </div>
+      </div>
+
+      <div class="author-name">Jose Alberto Lara Jimenez</div>
+      <div class="author-role">Autor · Lenguaje Responsable</div>
+      <div class="author-divider"></div>
+      <p class="author-bio">
+        Apasionado por la comunicación inclusiva y el poder transformador de las palabras.
+        Comparto reflexiones sobre cómo el lenguaje moldea nuestra realidad y nuestras relaciones.
+      </p>
+
+      <div class="info-items">
+        <div class="info-item">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Correo</div>
+            <div class="info-val">joselara9020@gmail.com</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Respuesta</div>
+            <div class="info-val">En menos de 48 horas</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Ubicación</div>
+            <div class="info-val">México</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: formulario FormSubmit -->
+    <div class="form-card">
+      <div class="section-label">Envíanos un mensaje</div>
+
+      <!--
+        FormSubmit envía el correo real a joselara9020@gmail.com.
+        La PRIMERA VEZ que alguien envíe el formulario, FormSubmit mandará
+        un correo de activación a esa dirección. Solo debes confirmar una vez.
+      -->
+      <form
+        id="contactForm"
+        action="https://formsubmit.co/joselara9020@gmail.com"
+        method="POST"
+        novalidate
+      >
+        <!-- Configuración FormSubmit -->
+        
+        <input type="hidden" name="subject"    value="[Lenguaje Responsable] Nuevo mensaje de contacto">
+        <input type="hidden" name="redirect"   value="contacto.html?enviado=1">
+        <!-- Redirige de vuelta aquí con ?enviado=1 para mostrar el banner de éxito -->
+        <!-- Honeypot anti-spam (oculto para humanos) -->
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
+
+        <div class="field">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name">
+          <div class="field-error" id="err-nombre">Por favor escribe tu nombre.</div>
+        </div>
+
+        <div class="field">
+          <label for="asunto">Asunto</label>
+          <select id="asunto" name="asunto">
+            <option value="">— Selecciona un tema —</option>
+            <option value="Consulta general">Consulta general</option>
+            <option value="Colaboración">Colaboración</option>
+            <option value="Sugerencia de contenido">Sugerencia de contenido</option>
+            <option value="Comentario sobre un artículo">Comentario sobre un artículo</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí…" maxlength="1000"></textarea>
+          <div class="char-count" id="charCount">0 / 1000</div>
+          <div class="field-error" id="err-mensaje">Por favor escribe tu mensaje.</div>
+        </div>
+
+        <button class="btn-send" id="btnSend" type="submit">
+          <div class="spinner"></div>
+          <span class="btn-text">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              style="display:inline;vertical-align:middle;margin-right:6px">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Enviar mensaje
+          </span>
+        </button>
+      </form>
+
+      <div class="banner banner-success" id="successBanner">
+        <p>✦ ¡Mensaje enviado correctamente!<br>
+        Gracias por escribirnos. Responderemos en un plazo de 48 horas.</p>
+      </div>
+      <div class="banner banner-error" id="errorBanner">
+        <p>Por favor completa los campos requeridos antes de enviar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="marquee-wrapper">
+    <marquee scrollamount="3">
+      Respeto &nbsp;·&nbsp; Empatía &nbsp;·&nbsp; Inclusión &nbsp;·&nbsp; Comunicación &nbsp;·&nbsp;
+      No Discriminación &nbsp;·&nbsp; Diálogo &nbsp;·&nbsp; Lenguaje Positivo &nbsp;·&nbsp;
+      Respeto &nbsp;·&nbsp; Empatía &nbsp;·&nbsp; Inclusión &nbsp;·&nbsp; Comunicación &nbsp;·&nbsp;
+      No Discriminación &nbsp;·&nbsp; Diálogo &nbsp;·&nbsp; Lenguaje Positivo
+    </marquee>
+  </div>
+
+  <nav class="page-nav">
+    <a href="index.html">← Inicio</a>
+    <a href="respeto.html">Respeto</a>
+    <a href="dialogo.html">Diálogo</a>
+    <a href="lenguaje-positivo.html">Lenguaje Positivo</a>
+  </nav>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const fNombre  = document.getElementById('nombre');
+    const fMensaje = document.getElementById('mensaje');
+    const btnSend  = document.getElementById('btnSend');
+    const form     = document.getElementById('contactForm');
+    const successBanner = document.getElementById('successBanner');
+    const errorBanner   = document.getElementById('errorBanner');
+    const charCount     = document.getElementById('charCount');
+
+    // Mostrar banner de éxito si FormSubmit redirigió con ?enviado=1
+    if (new URLSearchParams(window.location.search).get('enviado') === '1') {
+      successBanner.classList.add('show');
+      history.replaceState({}, '', window.location.pathname);
+    }
+
+    // Contador de caracteres
+    fMensaje.addEventListener('input', () => {
+      const len = fMensaje.value.length;
+      charCount.textContent = len + ' / 1000';
+      charCount.classList.toggle('warn', len > 900);
+    });
+
+    // Helpers de validación
+    function setError(input, errId, show) {
+      const err = document.getElementById(errId);
+      if (show) { input.classList.add('error'); err.classList.add('show'); }
+      else       { input.classList.remove('error'); err.classList.remove('show'); }
+      return !show;
+    }
+
+    [fNombre, fMensaje].forEach(el =>
+      el.addEventListener('input', () => setError(el, 'err-' + el.id, false))
+    );
+
+    // Validación antes de que FormSubmit envíe
+    form.addEventListener('submit', (e) => {
+      const v1 = setError(fNombre,  'err-nombre',  fNombre.value.trim()  === '');
+      const v2 = setError(fMensaje, 'err-mensaje', fMensaje.value.trim() === '');
+
+      if (!v1 || !v2) {
+        e.preventDefault();               // Bloquear envío si faltan campos
+        errorBanner.classList.add('show');
+        return;
+   

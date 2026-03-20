@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inclusión — Lenguaje Responsable</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#0f0f0f; --surface:#1a1a1a; --accent:#c9a84c; --accent-light:#e8c96e; --text:#f0ede6; --muted:#666; --border:rgba(201,168,76,0.3); --color:#4c8ec9; --color-dim:rgba(76,142,201,0.18); }
+    body { background:var(--bg); color:var(--text); font-family:'Lora',Georgia,serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; overflow-x:hidden; }
+    body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); }
+    .topnav { width:100%; background:var(--surface); border-bottom:1px solid var(--border); position:relative; z-index:10; display:flex; justify-content:center; flex-wrap:wrap; }
+    .topnav a { font-family:'Lora',serif; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); text-decoration:none; padding:13px 16px; border-right:1px solid var(--border); transition:color 0.2s,background 0.2s; white-space:nowrap; }
+    .topnav a:first-child { border-left:1px solid var(--border); }
+    .topnav a:hover { color:var(--accent); background:rgba(201,168,76,0.06); }
+    .topnav a.active { color:var(--color); }
+    .hero { width:100%; padding:52px 20px 16px; text-align:center; position:relative; z-index:1; }
+    .topic-badge { display:inline-block; font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--color); border:1px solid var(--color-dim); padding:5px 18px; margin-bottom:18px; animation:fadeDown 0.6s ease both; }
+    h1 { font-family:'Playfair Display',serif; font-weight:900; font-size:clamp(2.4rem,7vw,4.4rem); line-height:1.06; color:var(--accent-light); text-shadow:0 0 70px rgba(201,168,76,0.22); animation:fadeDown 0.8s 0.1s ease both; }
+    .divider { width:70px; height:2px; margin:20px auto 0; background:linear-gradient(to right,transparent,var(--color),transparent); animation:fadeDown 0.8s 0.2s ease both; }
+    .wrap { width:100%; max-width:760px; padding:36px 28px 20px; position:relative; z-index:1; animation:fadeUp 0.9s 0.3s ease both; }
+    .section-label { font-family:'Lora',serif; font-size:0.66rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--color); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+    .section-label::before { content:''; display:block; width:26px; height:1px; background:currentColor; opacity:0.55; }
+    .def-box { border:1px solid var(--color-dim); border-left:3px solid var(--color); background:rgba(0,0,0,0.25); padding:22px 26px; margin-bottom:32px; border-radius:2px; }
+    .def-box p { font-style:italic; font-size:1.04rem; line-height:1.78; opacity:0.9; }
+    h2 { font-family:'Playfair Display',serif; font-size:1.28rem; color:var(--color); margin:28px 0 12px; line-height:1.3; }
+    p { font-size:0.96rem; line-height:1.82; opacity:0.83; margin-bottom:16px; }
+    em { font-style:italic; color:var(--accent-light); opacity:1; }
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; margin:16px 0 28px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:2px; padding:18px 16px; transition:border-color 0.3s,transform 0.3s; }
+    .card:hover { border-color:var(--color); transform:translateY(-3px); }
+    .card-icon { font-size:1.6rem; margin-bottom:10px; }
+    .card h3 { font-family:'Playfair Display',serif; font-size:1rem; color:var(--color); margin-bottom:8px; }
+    .card p { font-size:0.86rem; margin:0; line-height:1.65; opacity:0.78; }
+    .tip-list { list-style:none; margin:14px 0 28px; }
+    .tip-list li { padding:11px 0 11px 28px; border-bottom:1px solid rgba(201,168,76,0.1); font-size:0.94rem; line-height:1.7; opacity:0.84; position:relative; }
+    .tip-list li::before { content:'→'; position:absolute; left:0; color:var(--color); font-size:0.85rem; top:13px; }
+    .tip-list li:last-child { border-bottom:none; }
+    blockquote { border-left:3px solid var(--accent); margin:28px 0; padding:16px 24px; background:rgba(201,168,76,0.05); border-radius:2px; }
+    blockquote p { font-style:italic; font-size:1.02rem; opacity:0.78; margin:0; }
+    blockquote cite { display:block; font-size:0.78rem; color:var(--accent); margin-top:10px; letter-spacing:0.1em; }
+    .phrase-box { background:var(--surface); border:1px solid var(--color-dim); border-radius:2px; padding:20px 24px; margin:12px 0; }
+    .phrase-box .label { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; opacity:0.5; margin-bottom:4px; }
+    .phrase-box .bad  { color:#e8906e; font-size:0.92rem; margin-bottom:10px; }
+    .phrase-box .good { color:#7dd4a8; font-size:0.92rem; }
+    .page-nav { position:relative; z-index:1; width:100%; border-top:1px solid var(--border); background:var(--surface); padding:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:auto; }
+    .page-nav a { font-family:'Lora',serif; font-size:0.72rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--accent); text-decoration:none; border:1px solid var(--border); padding:9px 20px; position:relative; overflow:hidden; transition:color 0.3s; }
+    .page-nav a::before { content:''; position:absolute; inset:0; background:var(--accent); transform:translateX(-101%); transition:transform 0.3s; z-index:-1; }
+    .page-nav a:hover { color:#0f0f0f; }
+    .page-nav a:hover::before { transform:translateX(0); }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(16px)}  to{opacity:1;transform:translateY(0)} }
+  
+    /* ── SPACER & MARQUEE ── */
+    .spacer { flex:1; min-height:20px; }
+    .marquee-wrapper {
+      width:100%; padding:16px 0;
+      border-top:1px solid var(--border);
+      overflow:hidden; position:relative;
+      background:var(--surface); z-index:1;
+    }
+    .marquee-wrapper::before,
+    .marquee-wrapper::after { content:''; position:absolute; top:0; bottom:0; width:70px; z-index:2; pointer-events:none; }
+    .marquee-wrapper::before { left:0; background:linear-gradient(to right, var(--surface), transparent); }
+    .marquee-wrapper::after  { right:0; background:linear-gradient(to left, var(--surface), transparent); }
+    marquee { font-family:'Lora',serif; font-size:0.78rem; letter-spacing:0.3em; color:var(--accent); text-transform:uppercase; }
+  
+    /* ── CONTACT SECTION ── */
+    .contact-section {
+      width: 100%;
+      max-width: 760px;
+      padding: 40px 28px 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-section .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.28rem;
+      color: var(--accent-light);
+      margin-bottom: 6px;
+    }
+    .contact-section .section-intro {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .c-form-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      padding: 26px 24px;
+    }
+    .c-field { margin-bottom: 18px; }
+    .c-field label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .c-field input,
+    .c-field select,
+    .c-field textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 2px;
+      color: var(--text);
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+      appearance: none;
+    }
+    .c-field input::placeholder,
+    .c-field textarea::placeholder { color: #555; }
+    .c-field input:focus,
+    .c-field select:focus,
+    .c-field textarea:focus {
+      border-color: var(--accent);
+      background: rgba(201,168,76,0.05);
+    }
+    .c-field textarea { resize: vertical; min-height: 90px; line-height: 1.7; }
+    .c-field select { cursor: pointer; }
+    .c-field select option { background: #1a1a1a; color: var(--text); }
+    .c-char { text-align:right; font-size:0.68rem; color:var(--muted); margin-top:4px; }
+    .c-char.warn { color: #c94c4c; }
+    .c-submit {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Lora', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s;
+      margin-top: 4px;
+    }
+    .c-submit::before {
+      content:''; position:absolute; inset:0;
+      background:var(--accent); transform:translateX(-101%);
+      transition:transform 0.3s; z-index:0;
+    }
+    .c-submit:hover { color: #0f0f0f; }
+    .c-submit:hover::before { transform: translateX(0); }
+    .c-submit span { position:relative; z-index:1; }
+    .c-success {
+      display:none; text-align:center; padding:18px;
+      border:1px solid rgba(76,175,125,0.35);
+      background:rgba(76,175,125,0.06); margin-top:16px;
+      font-size:0.88rem; color:#4caf7d; font-style:italic; line-height:1.6;
+    }
+
+    .c-info-col { display:flex; flex-direction:column; gap:18px; }
+    .c-info-card {
+      background: var(--surface);
+      border: 1px solid rgba(201,168,76,0.14);
+      border-left: 3px solid var(--accent);
+      padding: 20px;
+    }
+    .c-info-card.green { border-left-color:#4caf7d; border-color:rgba(76,175,125,0.14); }
+    .c-info-card h4 {
+      font-family:'Playfair Display',serif; font-size:1rem;
+      color:var(--accent-light); margin-bottom:12px;
+    }
+    .c-info-card.green h4 { color:#4caf7d; }
+    .c-contact-item { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+    .c-contact-item:last-child { margin-bottom:0; }
+    .c-icon {
+      width:32px; height:32px; border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0; font-size:0.9rem;
+    }
+    .c-detail .c-lbl { font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+    .c-detail .c-val { font-size:0.87rem; color:var(--text); line-height:1.45; }
+    .c-social { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+    .c-social a {
+      padding:7px 12px; border:1px solid var(--border);
+      font-family:'Lora',serif; font-size:0.7rem; letter-spacing:0.1em;
+      text-transform:uppercase; color:var(--muted); text-decoration:none;
+      transition:color 0.2s,border-color 0.2s,background 0.2s;
+    }
+    .c-social a:hover { color:var(--accent); border-color:var(--accent); background:rgba(201,168,76,0.05); }
+  </style>
+</head>
+<body>
+    <nav class="topnav">
+    <a href="index.html">Inicio</a>
+    <a href="respeto.html">Respeto</a>
+    <a href="empatia.html">Empatía</a>
+    <a href="inclusion.html" class="active">Inclusión</a>
+    <a href="comunicacion.html">Comunicación</a>
+    <a href="no-discriminacion.html">No discriminación</a>
+    <a href="dialogo.html">Diálogo</a>
+    <a href="lenguaje-positivo.html">Lenguaje Positivo</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+
+  <div class="hero">
+    <div class="topic-badge">Diversidad y pertenencia</div>
+    <h1>Inclusión</h1>
+    <div class="divider"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="section-label">¿Qué es?</div>
+    <div class="def-box">
+      <p>"Un lenguaje inclusivo no excluye, no invisibiliza, no menosprecia. Es el lenguaje que le dice a cada persona: 'aquí también eres bienvenido, aquí también existes, aquí también importas.'"</p>
+    </div>
+
+    <h2>Cómo el lenguaje puede incluir o excluir</h2>
+    <p>Las palabras que usamos definen quién "pertenece" y quién no. Cuando hablamos siempre en masculino genérico, cuando usamos apodos que reducen a las personas a una sola característica, o cuando ignoramos las formas en que alguien prefiere ser nombrado, el lenguaje se convierte en una barrera invisible.</p>
+    <p>El lenguaje inclusivo no es complicado ni forzado: es simplemente el hábito de <em>pensar en todos antes de hablar</em>. Es darse cuenta de que las palabras pueden abrir puertas o cerrarlas.</p>
+
+    <h2>¿Por qué importa nombrar bien?</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">👁️</div>
+        <h3>Hacer visible</h3>
+        <p>Nombrar a los grupos que históricamente han sido ignorados es un acto de justicia. Si no nombramos algo, parece que no existe.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🫂</div>
+        <h3>Crear pertenencia</h3>
+        <p>Cuando alguien siente que el lenguaje lo incluye, participa más, se expresa con más confianza y se relaciona mejor con los demás.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Reflejar la realidad</h3>
+        <p>El mundo es diverso. El lenguaje debería reflejarlo, no ignorarlo. Hablar como si todos fueran iguales borra diferencias que merecen ser reconocidas.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔓</div>
+        <h3>Reducir prejuicios</h3>
+        <p>Cuando evitamos etiquetas y generalizaciones, abrimos espacio para conocer a las personas más allá de los estereotipos.</p>
+      </div>
+    </div>
+
+    <h2>Ejemplos: de exclusión a inclusión</h2>
+    <div class="phrase-box">
+      <div class="label">❌ Lenguaje que excluye</div>
+      <div class="bad">"Los alumnos deben entregar su tarea." (asumiendo todos son hombres)</div>
+      <div class="label">✅ Lenguaje que incluye</div>
+      <div class="good">"El alumnado debe entregar su tarea." / "Todas las personas del grupo deben entregar su tarea."</div>
+    </div>
+    <div class="phrase-box">
+      <div class="label">❌ Lenguaje que excluye</div>
+      <div class="bad">"El discapacitado no puede participar en eso."</div>
+      <div class="label">✅ Lenguaje que incluye</div>
+      <div class="good">"La persona con discapacidad puede participar con las adaptaciones necesarias."</div>
+    </div>
+    <div class="phrase-box">
+      <div class="label">❌ Lenguaje que excluye</div>
+      <div class="bad">"Ese trabajo es de hombres." / "Esas cosas son de mujeres."</div>
+      <div class="label">✅ Lenguaje que incluye</div>
+      <div class="good">"Cualquier persona puede hacer ese trabajo, independientemente de su género."</div>
+    </div>
+
+    <h2>Recomendaciones para usar un lenguaje más inclusivo</h2>
+    <ul class="tip-list">
+      <li>Usa términos neutros cuando te refieras a grupos donde no conoces el género de todos.</li>
+      <li>Llama a las personas por el nombre que ellas mismas usan para referirse a sí mismas.</li>
+      <li>Evita chistes o comentarios que usen características físicas, étnicas o de género como insulto.</li>
+      <li>Habla de las capacidades antes que de las limitaciones: "persona con…" en lugar de "el/la…"</li>
+      <li>Cuando no sepas cómo referirte a alguien, simplemente pregunta con respeto.</li>
+      <li>Revisa los ejemplos que usas: ¿siempre aparece el mismo tipo de persona en ellos?</li>
+    </ul>
+
+    <blockquote>
+      <p>"La diversidad es ser invitado a la fiesta. La inclusión es ser invitado a bailar. El lenguaje inclusivo es la música que hace posible que todos bailen."</p>
+      <cite>— Adaptado de Vernā Myers</cite>
+    </blockquote>
+  </div>
+
+  <nav class="page-nav">
+    <a href="index.html">Inicio</a>
+    <a href="empatia.html">← Empatía</a>
+    <a href="comunicacion.html">Comunicación →</a>
+    <a href="no-discriminacion.html">No discriminación</a>
+    <a href="dialogo.html">Diálogo</a>
+    <a href="lenguaje-positivo.html">Lenguaje Positivo</a>
+  </nav>
+  <!-- ── SECCIÓN DE CONTACTO ── -->
+  <section class="contact-section">
+    <div class="section-label green">Contáctanos</div>
+    <div class="section-title">¿Tienes algo que decir?</div>
+    <p class="section-intro">Cada mensaje es leído con atención. Respondemos en 24–48 horas.</p>
+    <div class="contact-grid">
+
+      <div class="c-form-col">
+        <div id="cForm-inclusion">
+          <div class="c-field">
+            <label>Nombre completo</label>
+            <input type="text" id="c-nombre-inclusion" placeholder="Tu nombre…">
+          </div>
+          <div class="c-field">
+            <label>Correo electrónico</label>
+            <input type="email" id="c-email-inclusion" placeholder="tu@correo.com">
+          </div>
+          <div class="c-field">
+            <label>Asunto</label>
+            <select id="c-asunto-inclusion">
+              <option value="" disabled selected>Selecciona un tema…</option>
+              <option>Consulta general</option>
+              <option>Sugerencia de contenido</option>
+              <option>Propuesta de colaboración</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="c-field">
+            <label>Mensaje</label>
+            <textarea id="c-msg-inclusion" maxlength="500" placeholder="Escribe tu mensaje aquí…"
+              oninput="document.getElementById('c-cnt-inclusion').textContent=this.value.length+' / 500';
+                       document.getElementById('c-cnt-inclusion').className='c-char'+(this.value.length>440?' warn':'');"></textarea>
+            <div class="c-char" id="c-cnt-inclusion">0 / 500</div>
+          </div>
+          <button class="c-submit" onclick="(function(){
+            var n=document.getElementById('c-nombre-inclusion').value.trim(),
+                e=document.getElementById('c-email-inclusion').value.trim(),
+                a=document.getElementById('c-asunto-inclusion').value,
+                m=document.getElementById('c-msg-inclusion').value.trim();
+            if(!n||!e||!a||!m){
+              ['c-nombre-inclusion','c-email-inclusion','c-asunto-inclusion','c-msg-inclusion'].forEach(function(id){
+                var el=document.getElementById(id);
+                if(!el.value.trim()){el.style.borderColor='#c94c4c';setTimeout(function(){el.style.borderColor='';},2000);}
+              });return;
+            }
+            document.getElementById('cForm-inclusion').style.display='none';
+            document.getElementById('cOk-inclusion').style.display='block';
+          })()"><span>Enviar mensaje →</span></button>
+        </div>
+        <div class="c-success" id="cOk-inclusion">
+          ✦ &nbsp;¡Mensaje enviado con éxito!<br><em>Te responderemos pronto.</em>
+        </div>
+      </div>
+
+      <div class="c-info-col">
+        <div class="c-info-card">
+          <h4>Datos de Contacto</h4>
+          <div class="c-contact-item">
+            <div class="c-icon">✉</div>
+            <div class="c-detail">
+              <div class="c-lbl">Correo</div>
+              <div class="c-val">joselara9020@gmail.com</div>
+            </div>
+          </div>
+          <div class="c-contact-item">
+            <div class="c-icon">◎</div>
+            <div class="c-detail">
+              <div class="c-lbl">Institución</div>
+              <div class="c-val">Proyecto Escolar — Lenguaje Responsable</div>
+            </div>
+          </div>
+          <div class="c-contact-item">
+            <div class="c-icon">✦</div>
+            <div class="c-detail">
+              <div class="c-lbl">Autor</div>
+              <div class="c-val">Jose Alberto Lara Jimenez</div>
+            </div>
+          </div>
+        </div>
+        <div class="c-info-card green">
+          <h4>Síguenos</h4>
+          <div class="c-social">
+            <a href="#">⊕ Instagram</a>
+            <a href="#">⊕ Facebook</a>
+            <a href="#">⊕ TikTok</a>
+            <a href="#">⊕ YouTube</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+  <div class="marquee-wrapper">
+    <marquee direction="left" scrollamount="6" behavior="scroll">
+      Las Palabras Importan &nbsp;&nbsp;·&nbsp;&nbsp;
+      Jose Alberto Lara Jimenez &nbsp;&nbsp;·&nbsp;&nbsp;
+      Usa las palabras con respeto &nbsp;&nbsp;·&nbsp;&nbsp;
+      Construye con tu lenguaje &nbsp;&nbsp;·&nbsp;&nbsp;
+      El cambio empieza con una palabra &nbsp;&nbsp;·&nbsp;&nbsp;
+      L
